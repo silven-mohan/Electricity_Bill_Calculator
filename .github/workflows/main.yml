@@ -1,0 +1,47 @@
+name: CI Build
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ci-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code.
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc
+
+      - name: Compile the C Program.
+        run: |
+          gcc Electricity_Bill_Calculator.c -o program
+
+      - name: Run the C Program.
+        run: |
+          mkdir -p tests/sample_outputs
+          ./program < tests/sample_inputs/input.txt > tests/sample_outputs/output.txt
+
+      - name: Commit Generated Output.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add tests/sample_outputs/output.txt
+
+          if ! git diff --cached --queit; then
+             git commit -m "chore: update sample output [skip ci]"
+             git push
+          else
+            echo "No output changes detected."
+          fi
