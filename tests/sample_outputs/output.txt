@@ -1,0 +1,10 @@
+Enter the Previous Reading value from the bill:Enter the Present Reading from the Electric Meter:	Bill Details
+_______________________________
+|Present Reading 	:600
+|Previous Reading 	:100
+|Billed Units 		:500
+|Fixed Charges: 	:10.00
+|Customer Charges 	:25.00
+|ED Charges 		:123.32
+|Total Charge 		:4060.92
+_______________________________
