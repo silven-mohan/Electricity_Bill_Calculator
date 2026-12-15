@@ -1,4 +1,7 @@
 ⚡ Electricity Bill Calculator (CLI-based)
+
+![CI](https://github.com/silven-mohan/Electricity_Bill_Calculator/.github/workflows/main.yml/badge.svg)
+
 This is a simple CLI-based application written in C that calculates your approximate electricity bill based on the previous month's meter reading and the current meter reading. It uses a fixed rate per unit to compute the total charge.
 
 🔧 Features
